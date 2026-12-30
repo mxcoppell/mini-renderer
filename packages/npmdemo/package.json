@@ -3,7 +3,7 @@
     "version": "0.1.0",
     "private": true,
     "scripts": {
-        "build": "webpack",
+        "build": "webpack && cp src/client/index.html dist/",
         "start": "webpack serve --open",
         "npmdemo": "webpack serve --open",
         "test": "echo \"No tests configured yet\""
@@ -13,7 +13,6 @@
     },
     "devDependencies": {
         "css-loader": "^6.8.1",
-        "html-webpack-plugin": "^5.5.3",
         "style-loader": "^3.3.3",
         "ts-loader": "^9.5.0",
         "typescript": "^5.2.2",
