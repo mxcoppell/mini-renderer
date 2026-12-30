@@ -1,5 +1,4 @@
 const path = require('path');
-const HtmlWebpackPlugin = require('html-webpack-plugin');
 const fs = require('fs');
 
 module.exports = {
@@ -28,14 +27,9 @@ module.exports = {
             'mini-renderer': path.resolve(__dirname, '../core/src')
         }
     },
-    plugins: [
-        new HtmlWebpackPlugin({
-            template: 'src/client/index.html',
-        }),
-    ],
     devServer: {
-        static: './dist',
-        onBeforeSetupMiddleware: function (devServer) {
+        static: ['./dist', './src/client'],
+        setupMiddlewares: function (middlewares, devServer) {
             devServer.app.get('/api/files', (req, res) => {
                 const dataDir = path.join(__dirname, 'data');
                 fs.readdir(dataDir, (err, files) => {
@@ -57,6 +51,8 @@ module.exports = {
                     res.send(data);
                 });
             });
+
+            return middlewares;
         }
     },
 }; 
